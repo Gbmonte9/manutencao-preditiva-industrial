@@ -1,47 +1,42 @@
 ### **Objetivo Geral do Projeto**
-Desenvolver uma solução em Python baseada em Big Data para a análise e previsão de falhas na manutenção preditiva industrial, estruturando o repositório, os dados e a documentação acadêmica.
+Desenvolver uma solução em Python baseada em Big Data para a análise e previsão de falhas na manutenção preditiva industrial da **Iane – Indústria de Alimentos**, estruturando o repositório, os dados e a documentação acadêmica da Estácio.
+
+> **Status do registro:** Checkpoint inicial da **Etapa 1** (meta de **05/09**), mantido como histórico e atualizado com o fechamento até a **Etapa 5** na branch `gabriel-anotacoes-mkdown` (commits `4db2fe1` e `30c6d86`).
 
 ---
 
 > ⚠️ **Aviso Importante para toda a Equipe:**
-> 
-> * **Comunicação Ativa:** Todos devem manter contato constante e reportar atualizações frequentes no grupo do projeto. A comunicação deve ser o mais clara e contínua possível.
-> * **Participação no Git:** É essencial que todos realizem alterações, atualizações e *commits* no repositório no GitHub para registrar a contribuição individual de cada membro.
-> 
-> **Divisão de Pastas no Repositório:**
-> * `pesquisas/` → Acesso e organização principal: **Carolina**
-> * `reunioes/` → Acesso e organização principal: **Gabriel** e **Mateus**
-> * `projetos-e-requisitos/` → Acesso e organização principal: **Danilo**
-> * `apresentacao/` → Acesso e organização principal: **Mateus**
+>
+> * **Comunicação Ativa:** Manter alinhamento contínuo no grupo do projeto para revisão final da Etapa 5, coleta da Avaliação de Reação e conferência dos relatos individuais.
+> * **Participação no Git:** Registrar contribuições em commits descritivos, respeitando o `.gitignore` para não versionar `.venv/`, caches ou partições pesadas de `sensores_limpos.parquet`.
+>
+> **Organização de Pastas no Repositório (histórico + estrutura atual):**
+> * `pesquisas/` → Referência principal: **Carolina Morais da Silva**
+> * `reunioes/` → Referência principal: **Gabriel Rodrigues Monte** e **Mateus Gomes Teixeira**
+> * `projetos-e-requisitos/` → Referência principal: **Danilo da Silva Souza**
+> * `apresentacao/` → Referência principal: **Mateus Gomes Teixeira**
+> * `docs/entregaveis-do-projeto/`, `docs/Operacoes/guia_operacao_iane.md` e `docs/evidencias/pytest_report.txt` → Consolidação técnica, operação e testes (`docker-compose.yml` e `pytest`)
+> * Revisão e apoio transversal → **Juarez Dorielvys Alves Souto**
 
 ---
 
-### **Metas Locais até a Próxima Reunião (05/09)**
+### **Metas Locais — Checkpoint Inicial (05/09) e Estado Consolidado**
 
-#### 👨‍💻 **Gabriel — Scrum Master / Desenvolvimento**
-* **Objetivo até 05/09:** Organizar a estrutura inicial do projeto, definir a arquitetura no GitHub, criar o quadro Kanban (Trello/GitHub Projects) e distribuir a demanda inicial de tarefas para a equipe.
-* **Ações:**
-  * Configurar o quadro Kanban e cadastrar as tarefas de cada integrante.
-  * Estruturar as branches principais do repositório no GitHub.
-  * Acompanhar o progresso individual de cada membro até a reunião.
+#### 👨‍💻 **Gabriel Rodrigues Monte — Scrum Master / Desenvolvimento**
+- **Meta inicial (05/09):** Estruturar o repositório, arquitetura no GitHub, Kanban e distribuição inicial de tarefas.
+- **Estado consolidado:** Pipeline em Python entregue, `docker-compose.yml` configurado, `pytest` validado (3/3 em 11,51s), `docs/Operacoes/guia_operacao_iane.md` publicado e histórico higienizado com `.gitignore`.
 
-#### 📊 **Carolina — Dados e Pesquisa**
-* **Objetivo até 05/09:** Fazer a busca inicial por referências sobre Big Data na manutenção preditiva e selecionar potenciais *datasets* para o projeto.
-* **Ações:**
-  * Pesquisar e mapear pelo menos de 2 a 3 opções de *datasets* (ex: Kaggle, repositórios abertos de manutenção industrial).
-  * Documentar a origem, estrutura e formato das fontes encontradas.
-  * Apresentar na reunião as opções mais viáveis para o grupo decidir.
+#### 📊 **Carolina Morais da Silva — Dados e Pesquisa**
+- **Meta inicial (05/09):** Mapear referências de Big Data em manutenção preditiva e 2–3 opções de *datasets*.
+- **Estado consolidado:** Fontes consolidadas (`sensores.csv` com 175.200 registros horários, `maquinas.csv`, `paradas.csv`, `manutencoes.csv`, `falhas.csv` e `base_ml_consolidada.csv`) com limpeza e preparação concluídas.
 
-#### 📈 **Danilo — Análise de Dados**
-* **Objetivo até 05/09:** Preparar o ambiente de análise de dados e fazer o estudo preliminar das tecnologias e ferramentas a serem aplicadas.
-* **Ações:**
-  * Configurar o ambiente local em Python (Jupyter Notebook / Google Colab, Pandas, NumPy).
-  * Avaliar a estrutura técnica dos *datasets* propostos por Carolina.
-  * Planejar o roteiro de análise exploratória básica (EDA) para a etapa seguinte.
+#### 📈 **Danilo da Silva Souza — Análise de Dados**
+- **Meta inicial (05/09):** Preparar ambiente Python (Jupyter/Colab, Pandas, NumPy) e planejar EDA inicial.
+- **Estado consolidado:** Padrões e requisitos mapeados para `nivel_risco`, apoiando o baseline Random Forest (`data/processado/metricas_baseline_rf.json` — acurácia 99,90%, macro F1 97,78% com 8 features).
 
-#### 📄 **Mateus — Documentação, Apresentação e Apoio ao Desenvolvimento**
-* **Objetivo até 05/09:** Consolidar a documentação exigida pela faculdade e registrar o planejamento inicial da equipe.
-* **Ações:**
-  * Organizar os arquivos do Word e do Excel solicitados pelo professor.
-  * Registrar as atas das reuniões já realizadas no repositório.
-  * Criar a estrutura base para a futura apresentação do projeto.
+#### 📄 **Mateus Gomes Teixeira — Documentação, Apresentação e Apoio ao Desenvolvimento**
+- **Meta inicial (05/09):** Consolidar documentos exigidos pela faculdade, atas e base de slides.
+- **Estado consolidado:** Documentação por etapas organizada e base pronta para o fechamento da apresentação final e anexos da Etapa 5.
+
+#### 🛠️ **Juarez Dorielvys Alves Souto — Desenvolvimento e Revisão**
+- **Contribuição registrada:** Apoio técnico e revisão das entregas do grupo até o encerramento da Etapa 5.
