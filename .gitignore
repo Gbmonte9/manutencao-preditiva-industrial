@@ -1,0 +1,22 @@
+cat << 'EOF' > .gitignore
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+data/processado/*
+!data/processado/metricas_baseline_rf.json
+*.parquet
+.ipynb_checkpoints/
+*.log
+.env
+.DS_Store
+Thumbs.db
+EOF
+
+git rm -r --cached tests/__pycache__
+git add .gitignore
+git commit --amend --no-edit
