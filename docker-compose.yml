@@ -1,8 +1,15 @@
 services:
-  version: '3.8'
-
-  services:
-    app:
-      build: .
-      volumes:
-        - ./docs/figuras:/app/docs/figuras
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    working_dir: /app
+    volumes:
+      - ./data:/app/data
+      - ./docs/figuras:/app/docs/figuras
+      - ./docs/evidencias:/app/docs/evidencias
+      - ./src:/app/src
+      - ./tests:/app/tests
+    environment:
+      - PYTHONPATH=/app:/app/src
+    command: ["python", "src/01_analise_exploratoria.py"]

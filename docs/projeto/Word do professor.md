@@ -2,18 +2,19 @@
 
 ## Tópicos de Big Data em Python
 
-**Disciplina:** Tópicos de Big Data em Python
-**Turma:** VIV0197/15116349 — 2026.2 AO VIVO 3001
+**Disciplina:** Tópicos de Big Data em Python  
+**Turma:** VIV0197/15116349 — 2026.2 AO VIVO 3001  
+**Registro:** Histórico da Etapa 1 (atualizado com a consolidação da equipe, parceiro e base técnica até a Etapa 5)
 
 ---
 
 ## 👥 1. Dados do Grupo
 
-**Nome do Representante (Scrum Master):**
+**Nome do Representante (Scrum Master):**  
 Gabriel Rodrigues Monte
 
-**E-mail do Representante:**
-[gabrielmonte485@gmail.com](mailto:gabrielmonte485@gmail.com)
+**E-mail do Representante:**  
+[gabrielmonte485@gmail.com](mailto:gabrielmonte485@gmail.com) *(institucional: 202408303971@alunos.estacio.br)*
 
 **Integrantes:**
 
@@ -21,67 +22,62 @@ Gabriel Rodrigues Monte
 2. Danilo da Silva Souza — Matrícula: 202509046966
 3. Carolina Morais da Silva — Matrícula: 202408302321
 4. Mateus Gomes Teixeira — Matrícula: 202309302454
+5. Juarez Dorielvys Alves Souto — Matrícula: 202302376746
 
-**Quantidade de integrantes:** 4
+**Quantidade de integrantes:** 5
 
 ---
 
 # 🏢 2. Parceiro Externo
 
-**Nome da Empresa / Parceiro Externo:**
-B. Braun — a confirmar
+**Nome da Empresa / Parceiro Externo:**  
+Iane – Indústria de Alimentos ([https://iane.ind.br/](https://iane.ind.br/))
 
-**Ramo de Atuação:**
-Saúde, tecnologia médica e indústria farmacêutica.
+**Ramo de Atuação:**  
+Indústria alimentícia.
 
-> **Observação:** A empresa ainda precisa ser contatada e ter sua participação como parceira externa confirmada pelo grupo.
+> **Observação:** A B. Braun foi considerada inicialmente na Etapa 1, mas substituída após reavaliação pela **Iane – Indústria de Alimentos**, que apresentou contexto industrial aderente à manutenção preditiva.
 
 ---
 
 # 🔎 3. Problema / Gargalo de Dados
 
-**Problema inicial:**
+**Problema inicial (consolidado):**
 
-> A definir após contato e validação com a empresa parceira. Inicialmente, o grupo pretende investigar o uso de dados de equipamentos e processos para identificar padrões relacionados a possíveis falhas.
-
-O projeto busca investigar como dados provenientes de equipamentos e processos podem ser organizados, tratados e analisados para gerar informações úteis à manutenção preditiva.
+> Paradas não planejadas e baixa previsibilidade de falhas em equipamentos industriais da Iane – Indústria de Alimentos, exigindo consolidação e modelagem de dados operacionais para classificar `nivel_risco` (`Normal`, `Atenção` e `Crítico`).
 
 ---
 
 # ⚙️ 4. Processo Afetado
 
-**A definir após levantamento com a empresa parceira.**
-
-O grupo pretende identificar, junto à empresa, qual processo apresenta maior potencial para aplicação de técnicas de Big Data e análise de dados.
+**Linha de produção e atividade de manutenção dos equipamentos da Iane – Indústria de Alimentos.**
 
 ---
 
 # 📊 5. Dados Envolvidos
 
-**A definir após contato com a empresa.**
+Bases consolidadas no projeto:
 
-Inicialmente, poderão ser considerados:
+- `sensores.csv` (175.200 registros horários);
+- `maquinas.csv`;
+- `paradas.csv`;
+- `manutencoes.csv`;
+- `falhas.csv`;
+- `base_ml_consolidada.csv` e `data/processado/metricas_baseline_rf.json`.
 
-* Dados provenientes de sensores;
-* Dados de equipamentos;
-* Registros operacionais;
-* Histórico de manutenção;
-* Registros relacionados a falhas;
-* Outras informações que possam ser disponibilizadas pela empresa.
-
-> A utilização de dados reais dependerá da autorização da empresa. Caso não seja possível utilizar dados reais, poderá ser avaliada a utilização de um dataset público compatível com o problema definido.
+> Partições pesadas de `sensores_limpos.parquet`, `.venv/` e caches não são versionados no Git (`.gitignore` ativo).
 
 ---
 
 # 💡 6. Hipótese Inicial
 
-> A análise e o tratamento de dados de equipamentos e processos podem auxiliar na identificação de padrões relacionados a possíveis falhas e apoiar decisões relacionadas à manutenção.
+> A análise e o tratamento de dados de sensores, operação e manutenção permitem identificar padrões associados a falhas e apoiar a priorização preventiva.
 
 ---
 
 # 🎯 7. Objetivo Inicial
 
-> Investigar como Big Data e Python podem ser utilizados para analisar dados de equipamentos e processos, buscando identificar padrões que possam auxiliar na manutenção preditiva.
+> Estruturar um pipeline em Python baseado em Big Data e baseline de Machine Learning (Random Forest com 8 features: acurácia 99,90% e macro F1 97,78% no teste) para apoiar a manutenção preditiva da Iane.
 
 ---
 
@@ -89,99 +85,52 @@ Inicialmente, poderão ser considerados:
 
 ### O que entra
 
-* Análise e tratamento dos dados disponibilizados pela empresa;
-* Utilização de dataset público, caso necessário;
-* Análise exploratória dos dados;
-* Identificação de padrões relacionados a possíveis falhas;
-* Aplicação de técnicas de Big Data e Python;
-* Possível utilização de Machine Learning;
-* Visualização e interpretação dos resultados.
+- Consolidação, limpeza e análise exploratória dos dados;
+- Pipeline em Python com baseline Random Forest (`metricas_baseline_rf.json`);
+- Validação com `docker-compose.yml`, `pytest` (`docs/evidencias/pytest_report.txt`, 3/3 em 11,51s) e `docs/Operacoes/guia_operacao_iane.md`;
+- Documentação acadêmica das etapas e apresentação final.
 
 ### O que não entra
 
-* Correção física ou manutenção direta dos equipamentos;
-* Alterações nos sistemas de produção da empresa;
-* Intervenções nos equipamentos;
-* Implementação da solução diretamente no ambiente operacional da empresa.
+- Correção física ou manutenção direta nos equipamentos;
+- Alterações em sistemas ou linhas de produção da empresa;
+- Deploy automatizado em produção na fábrica;
+- Versionamento de artefatos binários/pesados no repositório.
 
 ---
 
 # 📅 9. Cronograma Inicial de Contato
 
-**Semana 1**
+**Checkpoint inicial (Etapas 1–2):** contato com a parceira, reavaliação da B. Braun para a Iane – Indústria de Alimentos, formação completa da equipe (5/5) e definição do escopo de dados.
 
-* Contato inicial com a empresa;
-* Tentativa de agendamento da reunião;
-* Apresentação inicial do projeto.
-
-**Semana 2**
-
-* Reunião de alinhamento;
-* Levantamento do problema;
-* Identificação do processo afetado;
-* Verificação dos dados disponíveis.
-
-**Após a validação**
-
-* Definição dos dados que poderão ser utilizados;
-* Avaliação da necessidade de utilizar dataset público;
-* Ajuste do problema e do escopo do projeto.
+**Evolução até o encerramento (Etapas 3–5):** pipeline, testes e higiene Git consolidados na branch `gabriel-anotacoes-mkdown` (commits `4db2fe1` e `30c6d86`); fechamento da Etapa 5 pendente apenas da Avaliação de Reação formal, confirmação dos relatos individuais e anexos finais da apresentação.
 
 ---
 
 # 📊 10. Situação Atual
 
-**Status:** 🟡 Em planejamento / Em definição
+**Status:** 🟢 Etapa 1 concluída e consolidada (projeto em fechamento da Etapa 5)
 
 ### Já definido
 
-* Equipe formada;
-* Scrum Master definido;
-* Tema de Manutenção Preditiva Industrial;
-* Relação com Big Data e Python;
-* B. Braun como principal possibilidade de parceiro externo.
+- Equipe completa (5/5) e Scrum Master definido;
+- Parceiro externo confirmado: Iane – Indústria de Alimentos;
+- Base de dados, baseline Random Forest, `docker-compose.yml`, `pytest` e `.gitignore` concluídos.
 
-### Ainda precisa ser definido
+### Pendências de encerramento (Etapa 5)
 
-* Confirmação da empresa parceira;
-* Problema real da empresa;
-* Processo afetado;
-* Dados disponíveis;
-* Dataset;
-* Tecnologias definitivas;
-* Divisão das responsabilidades;
-* Cronograma completo do projeto.
+- Registro da Avaliação de Reação formal da Iane;
+- Confirmação dos relatos individuais da equipe;
+- Anexos finais da apresentação e revisão/merge do PR.
 
 ---
 
 # 📝 11. Observação sobre a Rubrica
 
-A Etapa 1 será avaliada principalmente nos seguintes aspectos:
-
-### Formação da equipe e contato
-
-Verificar se o grupo possui até cinco integrantes, Scrum Master definido e canal de contato válido.
-
-### Parceiro real e relevância
-
-A empresa deve ser real e sua participação como parceira externa deve ser confirmada.
-
-### Problematização e escopo de dados
-
-O problema deve apresentar um gargalo relacionado a dados, como:
-
-* Volume;
-* Dispersão;
-* Integração;
-* Processamento;
-* Latência;
-* Qualidade dos dados;
-* Identificação de padrões.
-
-O projeto deverá evitar problemas genéricos e demonstrar uma relação clara entre o problema identificado, os dados disponíveis e as técnicas de Big Data.
+A Etapa 1 atendeu aos critérios de formação da equipe (5 integrantes, Scrum Master e contato), parceiro real (Iane – Indústria de Alimentos) e problematização de dados com aderência a Big Data.
 
 ---
 
 ## 🎯 Ideia central do projeto
 
-> **Transformar dados provenientes de equipamentos e processos industriais em informações capazes de auxiliar na identificação de padrões e na antecipação de possíveis falhas, utilizando Big Data e Python.**
+> **Transformar dados de sensores e manutenção industrial em classificação de risco e evidências reprodutíveis em Python, mantendo o repositório limpo e auditável.**

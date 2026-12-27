@@ -1,0 +1,11 @@
+============================= test session starts ==============================
+platform linux -- Python 3.10.22, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python3.10
+cachedir: .pytest_cache
+rootdir: /app
+collecting ... collected 3 items
+
+tests/test_pipeline_integracao.py::test_integracao_parquet_csv_e_baseline_rf PASSED [ 33%]
+tests/test_utils_e_features.py::test_get_project_paths_contem_chaves_obrigatorias PASSED [ 66%]
+tests/test_utils_e_features.py::test_janela_movel_nao_vaza_entre_maquinas PASSED [100%]
+
+============================== 3 passed in 11.51s ==============================

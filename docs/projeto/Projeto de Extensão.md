@@ -10,7 +10,8 @@
 > **Empresa parceira:** Iane – Indústria de Alimentos  
 > **Área:** Big Data  
 > **Tecnologia principal:** Python  
-> **Status:** 🟡 Em desenvolvimento
+> **Branch / base técnica:** `gabriel-anotacoes-mkdown` (`4db2fe1` e `30c6d86`)  
+> **Status:** 🟡 Encerramento da Etapa 5 (base técnica concluída; pendências externas/documentais)
 
 ---
 
@@ -24,18 +25,18 @@ E-mail: 202408303971@alunos.estacio.br
 
 ### Integrantes
 
-|Nome|Matrícula|
-|---|---|
-|Gabriel Rodrigues Monte|202408303971|
-|Danilo da Silva Souza|202509046966|
-|Carolina Morais da Silva|202408302321|
-|Mateus Gomes Teixeira|202309302454|
-|Juarez Dorielvys Alves Souto|202302376746|
+|Nome|Matrícula|Frente principal|
+|---|---|---|
+|Gabriel Rodrigues Monte|202408303971|Scrum Master, pipeline Python, Docker, `pytest`, Git e documentação|
+|Danilo da Silva Souza|202509046966|Análise exploratória, padrões e requisitos|
+|Carolina Morais da Silva|202408302321|Pesquisa em Big Data, avaliação de datasets e limpeza|
+|Mateus Gomes Teixeira|202309302454|Documentação, slides e apoio em Python|
+|Juarez Dorielvys Alves Souto|202302376746|Desenvolvimento e revisão das entregas|
 
 **Quantidade de integrantes:** 5/5
 
 > [!success] Situação da equipe  
-> Equipe formada com 5 integrantes e Gabriel Rodrigues Monte definido como representante/Scrum Master.
+> Equipe formada com 5 integrantes e Gabriel Rodrigues Monte como Scrum Master/representante.
 
 ---
 
@@ -45,13 +46,11 @@ E-mail: 202408303971@alunos.estacio.br
 
 **Site:** [https://iane.ind.br/](https://iane.ind.br/)
 
-A empresa escolhida para o projeto é a **Iane – Indústria de Alimentos**.
-
-A escolha foi feita após a reavaliação da empresa inicialmente considerada, B. Braun. A Iane foi escolhida por apresentar um ambiente industrial com processos de produção e equipamentos que permitem trabalhar com um problema relacionado à **manutenção preditiva** e à análise de dados.
+A empresa parceira do projeto é a **Iane – Indústria de Alimentos**, selecionada após reavaliação da opção inicial (B. Braun) por oferecer contexto industrial aderente à manutenção preditiva.
 
 ### Situação da parceria
 
-✅ **Parceria/contato confirmado.**
+✅ **Parceria/contato confirmado** *(Avaliação de Reação formal pendente de registro final na Etapa 5).*
 
 ---
 
@@ -59,13 +58,9 @@ A escolha foi feita após a reavaliação da empresa inicialmente considerada, B
 
 **Ramo:** Indústria alimentícia.
 
-A Iane atua no setor de produção de alimentos, possuindo processos industriais e uma linha de produção que será utilizada como contexto para o desenvolvimento do projeto.
-
 ### Processo relacionado ao projeto
 
 **Linha de produção / manutenção dos equipamentos.**
-
-Esse processo foi definido como o contexto principal para investigação do problema.
 
 ---
 
@@ -73,54 +68,36 @@ Esse processo foi definido como o contexto principal para investigação do prob
 
 ## Gargalo de dados
 
-> **As máquinas da linha de produção geram dados relacionados ao seu funcionamento, operação, paradas e manutenção, e a análise dessas informações pode ser utilizada para identificar padrões que auxiliem na antecipação de possíveis falhas e na redução de paradas não planejadas.**
+> **As máquinas da linha de produção geram dados de operação, paradas e manutenção; sua consolidação e modelagem apoiam a antecipação de falhas e a redução de paradas não planejadas.**
 
 ### Problema central
 
-O projeto será direcionado para a **manutenção preditiva industrial**, buscando utilizar dados relacionados às máquinas e aos processos produtivos para identificar padrões associados a possíveis falhas.
-
-A intenção é investigar como a análise desses dados pode contribuir para que problemas sejam identificados antes que provoquem uma parada inesperada da produção.
+Classificar o nível de risco de falha (`nivel_risco`: `Normal`, `Atenção` e `Crítico`) a partir de telemetria e histórico operacional para subsidiar priorização preventiva.
 
 ---
 
 # 🏭 5. Processo Afetado
 
-O processo analisado será a:
-
-> **Linha de produção e sua atividade de manutenção dos equipamentos.**
-
-O foco será compreender como os dados relacionados ao funcionamento e à manutenção das máquinas podem ser utilizados para apoiar a identificação antecipada de possíveis falhas.
+> **Linha de produção e atividade de manutenção dos equipamentos da Iane – Indústria de Alimentos.**
 
 ---
 
 # 📊 6. Dados Envolvidos
 
-Os dados relacionados ao problema já foram identificados e incluem informações como:
-
-- 🌡️ Temperatura;
-- 📳 Vibração;
-- ⏱️ Tempo de operação;
-- 🛑 Paradas de máquinas;
-- 🔧 Histórico de manutenção;
-- 🔨 Manutenções corretivas;
-- 🛠️ Manutenções preventivas;
-- ⚙️ Informações relacionadas ao funcionamento dos equipamentos.
-
-Esses dados serão utilizados para investigar possíveis padrões relacionados ao comportamento das máquinas e à ocorrência de falhas.
+Fontes consolidadas no projeto:
+- `sensores.csv` (175.200 registros horários: temperatura, vibração, pressão, corrente, rotação e derivadas de 24h);
+- `maquinas.csv`, `paradas.csv`, `manutencoes.csv`, `falhas.csv` e `base_ml_consolidada.csv`;
+- `data/processado/metricas_baseline_rf.json` (métricas do baseline em Random Forest).
 
 ---
 
 # 🧠 7. Hipótese Inicial
 
-A hipótese inicial do projeto é que:
-
-> **A análise dos dados gerados pelos processos produtivos e pelos equipamentos da Iane pode permitir a identificação de padrões relacionados ao funcionamento e ao desgaste das máquinas, contribuindo para a antecipação de possíveis falhas.**
+> **Variáveis operacionais e janelas temporais de sensores (24h) carregam sinal suficiente para classificar `nivel_risco` com desempenho consistente em um baseline supervisionado.**
 
 ### Hipótese relacionada ao Big Data
 
-> **A hipótese de trabalho apresenta potencial de aderência aos conceitos de Big Data, caso seja confirmada a existência de volume, velocidade e variedade significativos nos dados gerados pelos processos produtivos da empresa.**
-
-Essa hipótese será utilizada como base para a investigação e poderá ser ajustada conforme a análise dos dados disponíveis.
+Aderência confirmada no recorte de volume horário (`sensores.csv` com 175.200 linhas) e variedade de tabelas operacionais, com necessidade de governança de armazenamento para não versionar artefatos pesados no Git.
 
 ---
 
@@ -128,154 +105,77 @@ Essa hipótese será utilizada como base para a investigação e poderá ser aju
 
 ## Objetivo geral
 
-> **Utilizar dados relacionados aos equipamentos e processos produtivos para identificar padrões que possam auxiliar na previsão e prevenção de possíveis falhas nas máquinas da linha de produção.**
+> **Entregar um pipeline reprodutível de Big Data e manutenção preditiva em Python, testado e documentado, para apoiar a análise de risco de falha na Iane.**
 
-### Objetivos específicos
+### Objetivos específicos (executados)
 
-- Coletar ou utilizar dados relacionados às máquinas e equipamentos;
-- Organizar e preparar os dados para análise;
-- Realizar tratamento e limpeza dos dados;
-- Explorar os dados utilizando Python;
-- Identificar padrões relacionados ao funcionamento das máquinas;
-- Analisar possíveis relações entre os dados e ocorrência de falhas;
-- Avaliar a possibilidade de utilizar técnicas de Machine Learning;
-- Desenvolver uma abordagem que possa auxiliar a manutenção preditiva;
-- Avaliar os resultados obtidos.
+- Consolidar e limpar bases operacionais e de sensores;
+- Realizar análise exploratória e engenharia de features (`temperatura_c`, `vibracao_mm_s`, `pressao_bar`, `corrente_a`, `rotacao_rpm`, `temp_media_24h`, `vib_media_24h`, `delta_temp_24h`);
+- Treinar e avaliar baseline Random Forest (140.160 treino / 35.040 teste; acurácia 99,90% e macro F1 97,78%);
+- Validar execução com `docker-compose.yml` e `pytest` (`docs/evidencias/pytest_report.txt`, 3/3 em 11,51s);
+- Documentar operação (`docs/Operacoes/guia_operacao_iane.md`) e entregas por etapa.
 
 ---
 
 # 📋 9. Escopo do Projeto
 
-## Escopo inicial — em desenvolvimento
-
-O projeto terá como foco a **análise de dados relacionados à operação e à manutenção das máquinas e equipamentos da linha de produção**, buscando identificar padrões que possam auxiliar na antecipação de possíveis falhas.
+## Escopo consolidado
 
 ### Dentro do escopo
 
-- Análise de dados das máquinas e equipamentos;
-- Dados relacionados à operação;
-- Dados relacionados a paradas e falhas;
-- Histórico de manutenção;
-- Tratamento e limpeza dos dados;
-- Análise exploratória;
-- Identificação de padrões;
-- Visualização dos dados;
-- Aplicação de técnicas de Big Data quando justificadas;
-- Utilização de Python para processamento e análise;
-- Possível aplicação de Machine Learning;
-- Avaliação dos resultados.
+- Tratamento de dados, EDA e consolidação em `base_ml_consolidada.csv`;
+- Baseline de classificação em Random Forest (`metricas_baseline_rf.json`);
+- Containerização (`docker-compose.yml`), testes automatizados (`pytest`) e guia operacional;
+- Higiene de repositório (`.gitignore` bloqueando `.venv/`, caches e partições de `sensores_limpos.parquet`);
+- Documentação acadêmica (Etapas 1 a 5) e apresentação final.
 
 ### Fora do escopo
 
-- Manutenção física das máquinas;
-- Alteração ou reparo dos equipamentos;
-- Instalação física de sensores;
-- Controle automatizado da linha de produção;
-- Substituição dos profissionais responsáveis pela manutenção;
-- Implementação física de sistemas industriais;
-- Análise de processos que não estejam relacionados ao problema definido.
+- Manutenção física ou intervenção direta em máquinas reais;
+- Deploy automatizado em produção na linha da Iane;
+- Versionamento de datasets volumosos/binários no Git.
 
 > [!warning] Observação  
-> O escopo ainda está em desenvolvimento e poderá ser refinado conforme o grupo avance na análise dos dados e nas necessidades específicas da empresa parceira.
+> As métricas de baseline refletem avaliação offline (`Normal` = 34.262, `Crítico` = 446, `Atenção` = 332 no teste); não houve validação temporal/operacional em linha real dentro deste recorte.
 
 ---
 
 # 🐍 10. Aplicação de Python
 
-O Python será utilizado como principal ferramenta tecnológica do projeto.
+Pipeline em Python com reprodutibilidade via `docker-compose.yml` e testes em `pytest`.
 
-### Possíveis aplicações
+### Bibliotecas e artefatos utilizados
 
-- Tratamento e limpeza dos dados;
-- Organização dos dados;
-- Análise exploratória;
-- Estatística descritiva;
-- Identificação de padrões;
-- Visualização dos dados;
-- Processamento de informações;
-- Machine Learning;
-- Avaliação dos modelos;
-- Geração de indicadores e resultados.
-
-### Bibliotecas e tecnologias possíveis
-
-- **Pandas**
-- **NumPy**
-- **Matplotlib**
-- **Seaborn**
-- **Scikit-learn**
-- **PySpark**
-- **Jupyter Notebook / Google Colab**
-
-> **Observação:** PySpark será utilizado apenas caso as características e o volume dos dados justifiquem seu uso.
+- **Pandas / NumPy / Scikit-learn** (Random Forest baseline)
+- **PySpark / Jupyter / Colab** (apoio exploratório e processamento conforme etapa)
+- **Evidências:** `docs/evidencias/pytest_report.txt`, `docs/Operacoes/guia_operacao_iane.md`, `data/processado/metricas_baseline_rf.json`
 
 ---
 
 # 📈 11. Big Data — 5 Vs
 
-A proposta apresenta potencial de aplicação dos conceitos de Big Data.
-
-### Volume
-
-Os processos industriais podem gerar grande quantidade de registros relacionados ao funcionamento e à manutenção dos equipamentos ao longo do tempo.
-
-**A confirmar/quantificar com os dados reais da empresa.**
-
-### Velocidade
-
-Os dados de máquinas e processos podem ser gerados continuamente ou em intervalos curtos.
-
-**A confirmar conforme a frequência real de coleta dos dados.**
-
-### Variedade
-
-Podem existir diferentes tipos de informações, como:
-
-- Temperatura;
-- Vibração;
-- Tempo de funcionamento;
-- Paradas;
-- Falhas;
-- Manutenções.
-
-**A composição final dos dados será confirmada durante o desenvolvimento.**
-
-### Veracidade
-
-Os dados precisam passar por tratamento e validação para identificar:
-
-- Valores ausentes;
-- Erros;
-- Inconsistências;
-- Registros duplicados;
-- Possíveis problemas em registros manuais.
-
-### Valor
-
-A análise dos dados pode transformar informações brutas em indicadores e padrões úteis para apoiar decisões relacionadas à manutenção e reduzir possíveis paradas não planejadas.
+- **Volume:** 175.200 registros horários em `sensores.csv` (140.160 treino / 35.040 teste no baseline).
+- **Velocidade:** série horária no recorte atual; monitoramento contínuo em linha fica como evolução.
+- **Variedade:** telemetria, máquinas, paradas, manutenções e falhas.
+- **Veracidade:** limpeza, validação por `pytest` e atenção ao desbalanceamento de classes.
+- **Valor:** priorização de risco (`Normal`, `Atenção`, `Crítico`) e redução de histórico Git de 307,98 MiB para 10,14 KiB após limpeza.
 
 ---
 
 # 📅 12. Cronograma
 
-**Status: ⚠️ Ainda precisa ser estruturado.**
+**Status:** Concluído até a Etapa 4 no código/testes; Etapa 5 em fechamento documental (Semana 16).
 
-### Etapas previstas
+### Etapas
 
-- [ ]  Confirmar informações da empresa;
-- [ ]  Validar o problema;
-- [ ]  Levantar os dados disponíveis;
-- [ ]  Definir os dados que serão utilizados;
-- [ ]  Definir o dataset;
-- [ ]  Realizar tratamento dos dados;
-- [ ]  Realizar análise exploratória;
-- [ ]  Desenvolver modelo preditivo, se aplicável;
-- [ ]  Avaliar os resultados;
-- [ ]  Elaborar documentação;
-- [ ]  Preparar apresentação;
-- [ ]  Apresentar o projeto.
-
-**Próximo passo:** transformar essas etapas em um cronograma com **datas e responsáveis**.
+- [x] Confirmar informações da empresa e validar problema;
+- [x] Levantar e consolidar datasets (`sensores.csv`, `maquinas.csv`, `paradas.csv`, `manutencoes.csv`, `falhas.csv`, `base_ml_consolidada.csv`);
+- [x] Desenvolver e avaliar baseline Random Forest (`metricas_baseline_rf.json`);
+- [x] Validar `docker-compose.yml`, `pytest` (3/3) e `docs/Operacoes/guia_operacao_iane.md`;
+- [x] Higienizar repositório (`.gitignore` e branch `gabriel-anotacoes-mkdown` em `30c6d86`);
+- [ ] Registrar Avaliação de Reação formal da Iane;
+- [ ] Confirmar relatos individuais da equipe e anexos finais da apresentação;
+- [ ] Realizar revisão/merge do PR e submissão final na Estácio.
 
 ---
 
@@ -284,52 +184,24 @@ A análise dos dados pode transformar informações brutas em indicadores e padr
 |Elemento|Situação|
 |---|---|
 |👥 Equipe|✅ Concluído|
-|🏢 Empresa parceira|✅ Concluído|
+|🏢 Empresa parceira|✅ Parceria confirmada (feedback final pendente)|
 |🔧 Problema|✅ Concluído|
 |🏭 Processo afetado|✅ Concluído|
 |📊 Dados envolvidos|✅ Concluído|
-|🧠 Hipótese inicial|✅ Concluído|
-|🎯 Objetivo inicial|✅ Concluído|
-|📋 Escopo|🟡 Em desenvolvimento|
-|📅 Cronograma|⚠️ Pendente|
+|🧠 Hipótese|✅ Concluído|
+|🎯 Objetivo|✅ Concluído|
+|📋 Escopo|✅ Consolidado|
+|🧪 Testes e operação|✅ Concluído (`pytest` 3/3 + guia)|
+|📄 Etapa 5 / Apresentação|🟡 Em fechamento|
 
 ---
 
 # 🚀 14. Próximos Passos
 
-### Prioridade 1 — Escopo
-
-- [ ]  Finalizar delimitação do escopo;
-- [ ]  Definir exatamente quais dados serão analisados;
-- [ ]  Definir quais máquinas/processos serão considerados;
-- [ ]  Definir o que ficará fora da análise.
-
-### Prioridade 2 — Dados
-
-- [ ]  Organizar os dados disponíveis;
-- [ ]  Verificar formato dos dados;
-- [ ]  Identificar quantidade de registros;
-- [ ]  Verificar frequência de coleta;
-- [ ]  Verificar dados faltantes/inconsistentes;
-- [ ]  Definir dataset final.
-
-### Prioridade 3 — Desenvolvimento
-
-- [ ]  Configurar ambiente Python;
-- [ ]  Importar dados;
-- [ ]  Realizar limpeza;
-- [ ]  Fazer análise exploratória;
-- [ ]  Criar visualizações;
-- [ ]  Identificar padrões;
-- [ ]  Avaliar Machine Learning.
-
-### Prioridade 4 — Entrega
-
-- [ ]  Documentação;
-- [ ]  Resultados;
-- [ ]  Apresentação;
-- [ ]  Revisão final;
-- [ ]  Apresentação do projeto.
+- [ ] Colar e validar a Avaliação de Reação da **Iane – Indústria de Alimentos** em `docs/entregaveis-do-projeto/1. MODELO PRENCHIDO DA ETAPA 5.md`;
+- [ ] Revisar os relatos individuais com Danilo, Carolina, Mateus e Juarez;
+- [ ] Anexar links/slides da apresentação final e fazer commit/push final na branch;
+- [ ] Enviar o link/comprovante conforme o fluxo da Estácio e do PR do grupo.
 
 ---
 
@@ -338,11 +210,8 @@ A análise dos dados pode transformar informações brutas em indicadores e padr
 **Tema:** Manutenção Preditiva Industrial  
 **Empresa parceira:** Iane – Indústria de Alimentos  
 **Ramo:** Indústria alimentícia  
-**Processo afetado:** Linha de produção/manutenção  
+**Processo afetado:** Linha de produção / manutenção de equipamentos  
 **Área:** Big Data  
 **Tecnologia principal:** Python  
-**Problema:** Utilização de dados de máquinas e manutenção para identificar padrões que possam auxiliar na antecipação de falhas.  
-**Hipótese:** A análise dos dados dos processos produtivos pode permitir identificar padrões relacionados a possíveis falhas e apresentar potencial de aplicação de Big Data.  
-**Objetivo:** Utilizar dados de equipamentos e processos para identificar padrões que auxiliem na previsão e prevenção de possíveis falhas.  
-**Escopo:** Análise de dados relacionados à operação e manutenção de máquinas da linha de produção.  
-**Status:** 🟡 Em desenvolvimento.
+**Baseline:** Random Forest (`nivel_risco`, 8 features — acurácia 99,90%, macro F1 97,78%)  
+**Status:** 🟡 Encerramento da Etapa 5 (base técnica concluída; pendências externas/documentais).
