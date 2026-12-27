@@ -3,7 +3,6 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    working_dir: /app
     volumes:
       - ./data:/app/data
       - ./docs/figuras:/app/docs/figuras

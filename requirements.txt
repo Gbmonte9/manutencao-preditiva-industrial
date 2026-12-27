@@ -1,6 +1,8 @@
 pyspark==3.0.3
 numpy<2.0
 pandas<2.2
+pyarrow
 matplotlib
 seaborn
 scikit-learn
+pytest
