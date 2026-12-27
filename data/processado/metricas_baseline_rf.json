@@ -1,0 +1,48 @@
+{
+  "target": "nivel_risco",
+  "features_usadas": [
+    "temperatura_c",
+    "vibracao_mm_s",
+    "pressao_bar",
+    "corrente_a",
+    "rotacao_rpm",
+    "temp_media_24h",
+    "vib_media_24h",
+    "delta_temp_24h"
+  ],
+  "n_linhas_treino": 140160,
+  "n_linhas_teste": 35040,
+  "classification_report": {
+    "Atenção": {
+      "precision": 0.9486404833836858,
+      "recall": 0.9457831325301205,
+      "f1-score": 0.947209653092006,
+      "support": 332.0
+    },
+    "Crítico": {
+      "precision": 0.984375,
+      "recall": 0.9887892376681614,
+      "f1-score": 0.9865771812080537,
+      "support": 446.0
+    },
+    "Normal": {
+      "precision": 0.9996789352324801,
+      "recall": 0.9996497577491098,
+      "f1-score": 0.9996643462778921,
+      "support": 34262.0
+    },
+    "accuracy": 0.9990011415525114,
+    "macro avg": {
+      "precision": 0.9775648062053887,
+      "recall": 0.9780740426491307,
+      "f1-score": 0.9778170601926507,
+      "support": 35040.0
+    },
+    "weighted avg": {
+      "precision": 0.9990005584879741,
+      "recall": 0.9990011415525114,
+      "f1-score": 0.9990007665473309,
+      "support": 35040.0
+    }
+  }
+}
