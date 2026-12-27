@@ -37,7 +37,6 @@ def test_integracao_parquet_csv_e_baseline_rf(spark_test, tmp_path):
     pdf = out_csv.read_text(encoding="utf-8").splitlines()
     assert len(pdf) == 7  # header + 6 linhas
 
-    # Smoke test do classificador com amostra pequena
     X = [[55.0, 1.2], [68.0, 2.5], [85.0, 4.1], [54.0, 1.1], [70.0, 2.8], [88.0, 4.5]]
     y = ["Normal", "Atenção", "Crítico", "Normal", "Atenção", "Crítico"]
     clf = RandomForestClassifier(n_estimators=10, random_state=42)

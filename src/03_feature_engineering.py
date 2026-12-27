@@ -28,7 +28,6 @@ if "temperatura_c" in df.columns:
 if "vibracao_mm_s" in df.columns:
     df_feat = df_feat.withColumn("vib_media_24h", F.avg("vibracao_mm_s").over(w24))
 
-# Rascunho provisório caso o alvo não exista na base consolidada
 if "nivel_risco" not in df_feat.columns and "falha" in df.columns:
     df_feat = df_feat.withColumn(
         "nivel_risco",
